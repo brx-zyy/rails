@@ -38,7 +38,12 @@ class HttpDigestAuthenticationReplayTest < ActionController::TestCase
       @response.headers["WWW-Authenticate"]
     )
     path_info = @request.env["PATH_INFO"].to_s
-    credentials[:uri] = path_info
+    credentials.merge!(
+      username: "pretty",
+      uri: path_info,
+      nc: "00000001",
+      cnonce: "0a4f113b"
+    )
     @request.env["ORIGINAL_FULLPATH"] = path_info
 
     authorization = ActionController::HttpAuthentication::Digest.encode_credentials(
