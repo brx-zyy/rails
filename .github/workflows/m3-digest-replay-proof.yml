@@ -1,0 +1,23 @@
+name: M-3 HTTP Digest replay proof
+
+on:
+  push:
+    branches:
+      - m3-digest-replay-proof-20261210
+
+permissions:
+  contents: read
+
+jobs:
+  digest-replay-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+      - name: Run focused Action Pack replay test
+        run: |
+          cd actionpack
+          bin/test test/controller/http_digest_authentication_replay_test.rb
